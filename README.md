@@ -1,4 +1,4 @@
-# Shift Wheels — Bike Rental Website
+# SwiftCart — E-Commerce Store & Admin Dashboard
 
 Name: Muhammad Hanzala 
 Roll No: F24BDOCS1M01029
