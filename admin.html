@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwiftCart Control Center</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f6f9; }
+        .stat-card { border: none; border-radius: 4px; color: white; padding: 20px; text-align: center; }
+        .bg-dark-custom { background-color: #212529; }
+        .bg-blue-custom { background-color: #0d6efd; }
+        .bg-green-custom { background-color: #198754; }
+        
+        .tab-btn {
+            background-color: rgba(255, 255, 255, 0.15) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.3) !important;
+            font-weight: 600;
+            transition: all 0.2s ease-in-out;
+        }
+        .tab-btn:hover { background-color: rgba(255, 255, 255, 0.3) !important; }
+        .nav-btn-active { 
+            background-color: #ffffff !important;
+            color: #212529 !important;
+            border: 1px solid #ffffff !important;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark shadow-sm mb-4">
+        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
+            <span class="navbar-brand fw-bold text-uppercase m-0">🛡️ SwiftCart Control Center</span>
+            
+            <div class="d-flex gap-3 my-2 my-lg-0">
+                <button class="btn btn-sm tab-btn nav-btn-active px-3 py-2" id="showInventoryBtn">📦 Products Inventory</button>
+                <button class="btn btn-sm tab-btn px-3 py-2" id="showOrdersBtn">📋 View Customer Orders (<span id="ordersCountBadge">0</span>)</button>
+            </div>
+
+            <a href="./index.html" class="btn btn-sm btn-light fw-bold px-3 py-2 text-dark shadow-sm" style="text-decoration: none; border: 1px solid #ffffff;">
+                ↩️ Back to Public Store
+            </a>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4">
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card bg-dark-custom shadow-sm">
+                    <small class="text-uppercase fw-bold text-white-50">Total Products</small>
+                    <h2 class="fw-bold m-0" id="statTotalItems">0</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card bg-blue-custom shadow-sm">
+                    <small class="text-uppercase fw-bold text-white-50">Total Stock Worth</small>
+                    <h2 class="fw-bold m-0" id="statTotalValue">Rs. 0</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card bg-green-custom shadow-sm">
+                    <small class="text-uppercase fw-bold text-white-50">Total Categories</small>
+                    <h2 class="fw-bold m-0" id="statCategories">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4" id="inventorySection">
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm p-4 mb-4">
+                    <h5 class="fw-bold mb-3 text-dark border-bottom pb-2" id="formTitle">➕ Add New Product</h5>
+                    
+                    <form id="adminProductForm">
+                        <input type="hidden" id="productId">
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Product Name</label>
+                            <input type="text" id="prodName" class="form-control form-control-sm" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Price (Rs.)</label>
+                            <input type="number" id="prodPrice" class="form-control form-control-sm" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Category</label>
+                            <div class="input-group input-group-sm">
+                                <select id="prodCategory" class="form-select form-select-sm" required>
+                                    <option value="" disabled selected>Select Category</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Footwear">Footwear</option>
+                                    <option value="Clothing">Clothing</option>
+                                </select>
+                                <button type="button" class="btn btn-dark fw-bold" id="toggleNewCatBtn">+</button>
+                            </div>
+                        </div>
+
+                        <div id="newCategoryWrapper" class="p-3 bg-light border rounded mb-3 d-none shadow-sm">
+                            <label class="form-label small fw-bold text-primary">New Category Name</label>
+                            <input type="text" id="newCategoryInput" class="form-control form-control-sm mb-2">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <button type="button" class="btn btn-sm btn-light border" id="cancelNewCatBtn">Cancel</button>
+                                <button type="button" class="btn btn-sm btn-primary" id="saveNewCatBtn">Add</button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Image URL</label>
+                            <input type="url" id="prodImage" class="form-control form-control-sm" required>
+                        </div>
+
+                        <div class="d-flex flex-column gap-2 pt-2">
+                            <button type="submit" id="submitFormBtn" class="btn btn-sm btn-secondary w-100 fw-bold shadow-sm">Save Product</button>
+                            <button type="button" id="cancelEditBtn" class="btn btn-sm btn-light border w-100 fw-bold d-none">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm p-4">
+                    <h5 class="fw-bold mb-3 text-dark border-bottom pb-2">📦 Current Live Inventory</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle row-border m-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th scope="col">Image</th>
+                                    <th scope="col">Title</th>
+                                    <th scope="col">Category</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col" class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row d-none" id="ordersSection">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm p-4">
+                    <h5 class="fw-bold mb-3 text-dark border-bottom pb-2">📋 Incoming Shopify Orders Logs</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle m-0">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th scope="col">Order ID</th>
+                                    <th scope="col">Customer Details</th>
+                                    <th scope="col">Shipping Address</th>
+                                    <th scope="col">Items Ordered</th>
+                                    <th scope="col" class="text-center">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

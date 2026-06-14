@@ -1,0 +1,62 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Wireless Mouse",
+      "price": 1200,
+      "category": "Electronics",
+      "image": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "2",
+      "name": "Running Shoes",
+      "price": 3500,
+      "category": "Footwear",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "id": "3",
+      "name": "Trousers",
+      "price": 1200,
+      "category": "Clothing",
+      "image": "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=500&auto=format&fit=crop"
+    },
+    {
+      "name": "pents",
+      "price": 1198,
+      "category": "Clothing",
+      "image": "https://essentia.com.pk/cdn/shop/files/12_2a6cf97b-91ce-4c0e-a47a-a8ea5ceaecaa.jpg?v=1779183140&width=720",
+      "id": "en4UL7-C6CA"
+    }
+  ],
+  "orders": [
+    {
+      "productName": "Trousers",
+      "fullName": "MUHAMMAD MUHAMMADHANZALA",
+      "emailAddress": "f24bdocs1m01029@iub.edu.pk",
+      "phoneNumber": "07435899887",
+      "shippingAddress": "Hampton Road West Feltham, London United Kingdom",
+      "city": "Bahawalpur",
+      "id": "eVhmaCf5mN8"
+    },
+    {
+      "productName": "Trousers",
+      "fullName": "MUHAMMAD",
+      "emailAddress": "jhanzla321@gmail.com",
+      "phoneNumber": "07435899887",
+      "shippingAddress": "Hampton Road West Feltham, London United Kingdom\n23 Rex House",
+      "city": "Bahawalpur",
+      "id": "x1aNuNPhNY0"
+    },
+    {
+      "productName": "pents",
+      "fullName": "MUHAMMAD MUHAMMADHANZALA",
+      "emailAddress": "f24bdocs1m01029@iub.edu.pk",
+      "phoneNumber": "07435899887",
+      "shippingAddress": "Hampton Road West Feltham, London United Kingdom",
+      "city": "Bahawalpur",
+      "id": "agy0EfUOVT0"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
